@@ -1,0 +1,18 @@
+SET client_encoding = 'UTF8';
+
+CREATE ROLE flora_admin WITH LOGIN PASSWORD 'admin_secure_pass' SUPERUSER;
+
+CREATE ROLE flora_app WITH LOGIN PASSWORD 'app_secure_pass'
+    NOSUPERUSER NOCREATEDB NOCREATEROLE;
+
+CREATE ROLE flora_readonly WITH LOGIN PASSWORD 'readonly_pass'
+    NOSUPERUSER NOCREATEDB NOCREATEROLE;
+
+GRANT CONNECT ON DATABASE flora_db TO flora_app, flora_readonly;
+GRANT USAGE ON SCHEMA public TO flora_app, flora_readonly;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO flora_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO flora_app;
+
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO flora_readonly;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO flora_readonly;
